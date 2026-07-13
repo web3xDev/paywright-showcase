@@ -6,7 +6,7 @@
 
 Test and inspect any **x402** endpoint end to end: send a request, decode the
 `402 Payment Required` challenge, pay in USDC from your wallet, and inspect the
-fully settled response — receipt and onchain trace included.
+fully settled response, receipt and onchain trace included.
 
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](#-license) &nbsp; **Live:** [paywright.xyz](https://paywright.xyz) &nbsp; Built on [x402](https://x402.org)
 
@@ -32,7 +32,7 @@ fully settled response — receipt and onchain trace included.
 | --- | --- |
 | _`docs/challenge.png`_ | _`docs/receipt.png`_ |
 
-### It actually completes the loop — real Base Sepolia trace
+### It actually completes the loop: a real Base Sepolia trace
 
 ```jsonc
 // 1 · unpaid request  →  HTTP 402
@@ -53,7 +53,7 @@ fully settled response — receipt and onchain trace included.
 ```
 
 Paywright signed the payment (EIP-3009, gasless), the x402 facilitator settled the
-USDC transfer onchain, and the gated response was unlocked — over plain HTTP, with a
+USDC transfer onchain, and the gated response was unlocked over plain HTTP, with a
 receipt you can click through to the block explorer.
 
 ---
@@ -150,7 +150,7 @@ GET /endpoint  →  402 Payment Required  →  sign (EIP-3009)  →  200 OK + da
 ## 💡 Why I built this
 
 x402 is one of 2026's fastest-moving standards for internet-native, agent-driven
-payments — but the tooling around it is thin. When I was building x402 endpoints I
+payments, but the tooling around it is thin. When I was building x402 endpoints I
 kept wanting a Postman that could actually *pay*: probe the `402`, sign, settle, and
 show me the whole trace. Nothing did it, so I built it. Paywright is the client I
 wanted while shipping onchain-metered APIs.
